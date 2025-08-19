@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AD and Chi's Jigsaw Puzzle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  body { 
+    font-family: 'Press Start 2P', cursive;
+    text-align: center; 
+    padding: 30px; 
+    background: #ffe6f0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #ffe6f0,
+      #ffe6f0 10px,
+      #ffd1dc 10px,
+      #ffd1dc 20px
+    );
+  }
+
+  h1 { 
+    color: #ff69b4; 
+    margin-bottom: 30px; 
+    text-shadow: 2px 2px #fff;
+    font-size: 24px;
+  }
+
+  .image-selection {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .image-selection img {
+    width: 180px;    
+    height: 180px;   
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 4px solid #ffb6c1;
+    box-shadow: 0 4px 0 #ff69b4, 0 8px 0 rgba(255,182,193,0.5);
+    image-rendering: pixelated; /* Pixel effect */
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .image-selection img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 0 #ff69b4, 0 12px 0 rgba(255,182,193,0.7);
+    border-color: #ff1493;
+  }
+</style>
+</head>
+<body>
+
+<h1>🧩 Choose Your Puzzle 🧩</h1>
+
+<div class="image-selection">
+  <img src="images/pic1.jpg" alt="Puzzle 1" onclick="startPuzzle('images/pic1.jpg')">
+  <img src="images/pic2.jpg" alt="Puzzle 2" onclick="startPuzzle('images/pic2.jpg')">
+  <img src="images/pic3.jpg" alt="Puzzle 3" onclick="startPuzzle('images/pic3.jpg')">
+</div>
+
+<script>
+function startPuzzle(image) {
+  // Redirect to puzzle page and pass the image name
+  window.location.href = `puzzle.html?img=${encodeURIComponent(image)}`;
+}
+</script>
+
+</body>
+</html>

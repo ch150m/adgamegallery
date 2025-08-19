@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> This or That </title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Press Start 2P', cursive;
+      background: linear-gradient(135deg, #fcb1e2, #b5d9ff);
+      text-align: center;
+      padding: 20px;
+      color: #6a0dad;
+      overflow-x: hidden;
+    }
+    h2 { font-size: 20px; text-shadow: 2px 2px #fff; margin-bottom: 15px;}
+    #question { font-size: 14px; margin-bottom: 12px; }
+    #choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .choice {
+      background: #fff;
+      border-radius: 12px;
+      width: 120px;
+      padding: 10px;
+      box-shadow: 3px 3px 0 #000;
+      transition: transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .choice:hover { transform: scale(1.05); }
+    .choice img {
+      width: 60px; height: 60px;
+      object-fit: cover;
+      margin-bottom: 6px;
+      border-radius: 6px;
+    }
+    .result {
+      font-size: 12px;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    #restartBtn {
+      margin-top: 18px;
+      padding: 8px 12px;
+      font-size: 10px;
+      background: hotpink;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #000;
+    }
+    #restartBtn:hover { background: deeppink; }
+    .confetti {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: hotpink;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h2>🎀 This or That 🎀 </h2>
+  <p id="question"></p>
+  <div id="choices"></div>
+  <p class="result" id="result"></p>
+  <button onclick="restartGame()" id="restartBtn" style="display:none;">Play Again 🔁</button>
+
+  <script>
+    const responses = ["okayyy, period 💅", "yaaas bestie 🎀", "i know that's right ✨", "slay queen 👑", "big mood 💕", "soft life only 🌸"];
+
+    const thisOrThat = [
+      {q:"Snack time:", options:[
+        {text:"Asun", img:"https://lowcarbafrica.com/wp-content/uploads/2019/09/Asun-recipe-IG-1.jpg"},
+        {text:"Shawarma", img:"https://kikifoodies.com/wp-content/uploads/2025/06/photo-output.jpeg"}
+      ]},
+      {q:"Vacation vibe:", options:[
+        {text:"Brazil", img:"https://pictures.tripmasters.com/images/packages/brazil/br-riodeja-500.jpg"},
+        {text:"Thailand", img:"https://www.thailandelitevisas.com/wp-content/uploads/2023/01/travel-guide-2023-thailand-790x400.jpg"}
+      ]},
+      {q:"Girls’ night:", options:[
+        {text:"Wine chill", img:"https://www.foodandwine.com/thmb/Uugx6RtmFPGjHiaSOYPuPj1_HwM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Why-You-Should-Chill-Your-Red-Wine-FT-BLOG0624-f72725251fab434a891c2e008318e9e1.jpg"},
+        {text:"Club turn-up", img:"https://www.clubcrawlers.com/designedit/cache/events/11211/1000_013%20Photagonist.ca.jpg"}
+      ]},
+      {q:"Best Pasta:", options:[
+        {text:"Mailos", img:"https://www.mailos.gr/wp-content/uploads/2022/07/Mailos-Parmesan-Chicken-Fresh-Pasta-0x700-c-default.jpg"},
+        {text:"Pasta strada", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy82Asnhf0BpIlc05muRlzNW3qDvK1xKb-jQ&s"}
+      ]},
+      {q:"Who sabi pass:", options:[
+        {text:"OBO", img:"https://cdn-p.smehost.net/sites/5cfaf3980b294dd89a79248f35560b2f/wp-content/uploads/2021/12/profile.jpg"},
+        {text:"StarBoy", img:"https://assets.eiighanaafrica.com/news/wizkid-teases-new-album-release-date-with-surprise-listening-party-in-lagos-default.jpeg"}
+      ]},
+      {q:"Refresh it:", options:[
+        {text:"Boba", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnaf_Rsuj4h77lX1fWNKvd1ky8OTx9Rxsu1A&s"},
+        {text:"Iced coffee", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMRsh0HePj-9aavQnV5rpeTp43QkREzfEmoQ&s"}
+      ]},
+      {q:"Playlist mood:", options:[
+        {text:"Afrobeats", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHZauAXHRkt2PSIPCnkyO_uC7QnB8bUc-WMQ&s"},
+        {text:"R&B", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPWx7LIv9DQLuu3WykMxw1Q6PjEQu40-J_Qg&s"}
+      ]},
+      {q:"Shoe game:", options:[
+        {text:"Sneakers", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvrmGbzEIDBhDVxBJwHd2a1twexIaoFFXwpw&s"},
+        {text:"Heels", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVFTMV4WP_zQ3DofPhsqB-rHMOFN_f8Sk2sg&s"}
+      ]},
+      {q:"Sweet craving:", options:[
+        {text:"Brownies", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdBW4W-3x_osH5jYgOQR69xyqjhHjE2xH1Ag&s"},
+        {text:"Ice cream", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7hZs63JXUk2Ob1_5cvrQc3cvME50g4Lc9XQ&s"}
+      ]},
+      {q:"Chill plan:", options:[
+        {text:"Netflix", img:"https://i.pcmag.com/imagery/reviews/05cItXL96l4LE9n02WfDR0h-5..v1582751026.png"},
+        {text:"Shopping", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl8ZLWHE1u-9EuaywPaX5yknnfAnMhoAVEsA&s"}
+      ]},
+      {q:"Nail vibe:", options:[
+        {text:"Simple", img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwzDK0OcWQ_BruCpqHkCLahR3A4nKPsWAY6w&s"},
+        {text:"Maximal", img:"https://cdn.mos.cms.futurecdn.net/BR4KHDFcM9Z7uNjQ8PAA23.jpg"}
+      ]},
+      {q:"Pet pick:", options:[
+        {text:"Puppy", img:"https://media.4-paws.org/1/e/d/6/1ed6da75afe37d82757142dc7c6633a532f53a7d/VIER%20PFOTEN_2019-03-15_001-2886x1999-1920x1330.jpg"},
+        {text:"Kitten", img:"https://www.animalfriends.co.uk/siteassets/media/images/article-images/cat-articles/38_afi_article1_caring-for-a-kitten-tips-for-the-first-month.png"}
+      ]},
+     
+    ];
+
+    let currentIndex = 0;
+    function loadChoice() {
+      if (currentIndex < thisOrThat.length) {
+        document.getElementById("question").innerText = thisOrThat[currentIndex].q;
+        document.getElementById("choices").innerHTML = thisOrThat[currentIndex].options.map(opt =>
+          `<div class='choice' onclick="choose('${opt.text}')">
+             <img src='${opt.img}' alt='${opt.text}'>
+             <span>${opt.text}</span>
+           </div>`
+        ).join("");
+        document.getElementById("result").innerText = "";
+      } else {
+        document.getElementById("question").innerText = "Done bestieee 🎀💅";
+        document.getElementById("choices").innerHTML = "";
+        document.getElementById("result").innerText = "Your vibe is immaculate 😍✨";
+        document.getElementById("restartBtn").style.display = "block";
+        launchConfetti();
+      }
+    }
+
+    function choose(opt) {
+      const res = responses[Math.floor(Math.random()*responses.length)];
+      document.getElementById("result").innerText = `${opt}? ${res}`;
+      setTimeout(()=> { currentIndex++; loadChoice(); }, 800);
+    }
+
+    function restartGame() {
+      currentIndex = 0;
+      document.getElementById("restartBtn").style.display = "none";
+      loadChoice();
+    }
+
+    function launchConfetti(){
+      for (let i=0;i<30;i++){
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left = Math.random()*100 + "vw";
+        conf.style.background = ["hotpink","violet","aqua","gold"][Math.floor(Math.random()*4)];
+        document.body.appendChild(conf);
+        setTimeout(()=> conf.remove(), 3000);
+      }
+    }
+
+    loadChoice();
+  </script>
+</body>
+</html>

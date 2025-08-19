@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎀 AD$ Game World 🎀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Press Start 2P', cursive;
+      background: linear-gradient(135deg, #ffd6f9, #ffe8fc);
+      color: #ff4da6;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+      cursor: url('https://cur.cursors-4u.net/heart/hea-1/hea56.cur'), auto;
+    }
+
+    h1 {
+      font-size: 16px;
+      margin-bottom: 25px;
+      text-shadow: 2px 2px #fff0f5;
+      background: #fff;
+      display: inline-block;
+      padding: 10px 20px;
+      border: 3px solid #ffb6c1;
+      border-radius: 12px;
+      box-shadow: 3px 3px #ff69b4;
+    }
+
+    /* pixel heart divider */
+    .divider {
+      font-size: 12px;
+      color: #ff69b4;
+      margin: 15px 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .game-card {
+      background: #fff;
+      border: 3px solid #ffb6c1;
+      border-radius: 10px;
+      padding: 20px 10px;
+      cursor: pointer;
+      box-shadow: 4px 4px #ff69b4;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .game-card:hover {
+      transform: scale(1.05);
+      background: #ffe6f7;
+      box-shadow: 5px 5px #ff4da6;
+    }
+
+    .game-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .game-title {
+      font-size: 10px;
+    }
+
+    /* cute button */
+    button {
+      margin-top: 30px;
+      padding: 8px 20px;
+      font-size: 10px;
+      font-family: 'Press Start 2P', cursive;
+      border: 3px solid #ffb6c1;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 3px 3px #ff69b4;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #ffe6f7;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎀 AD$ Game World 🎀</h1>
+
+  <div class="divider">❤︎ ❤︎ ❤︎</div>
+
+  <div class="gallery">
+    <div class="game-card" onclick="openGame('Crossword.html')">
+      <div class="game-icon">🔠</div>
+      <div class="game-title">Crossword</div>
+    </div>
+
+    <div class="game-card" onclick="openGame('quizgame.html')">
+      <div class="game-icon">💌</div>
+      <div class="game-title">Bestie Quiz</div>
+    </div>
+
+    <div class="game-card" onclick="openGame('thisorthat.html')">
+      <div class="game-icon">💕</div>
+      <div class="game-title">This or That</div>
+    </div>
+
+    <div class="game-card" onclick="openGame('main.html')">
+      <div class="game-icon">🧩</div>
+      <div class="game-title">Jigsaw</div>
+    </div>
+  </div>
+
+  <button onclick="alert('💖 Hi cutie! Happy Birthday,hope you enjoy the games! 💖')">Say Hi!</button>
+
+  <script>
+    function openGame(url) {
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>

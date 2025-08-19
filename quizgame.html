@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestie Quiz 💖</title>
+<style>
+  /* Google Fonts Import */
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600&display=swap');
+
+  /* Body & Background */
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ffb6f9, #ffd6f9);
+    text-align: center;
+    padding: 15px;
+    color: #800080;
+    margin: 0;
+  }
+
+  /* Container */
+  .quiz-container {
+    background: #fff0f8;
+    border: 3px dashed hotpink;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 90%;
+    margin: 20px auto;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    font-size: 16px;
+  }
+
+  h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 20px;
+    color: deeppink;
+    margin-bottom: 20px;
+  }
+
+  p#question {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  /* Buttons */
+  button {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    background: hotpink;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    box-shadow: 0 5px 0 deeppink;
+  }
+
+  button:hover {
+    background: deeppink;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 deeppink;
+  }
+
+  /* Result Text */
+  .result {
+    font-size: 16px;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+
+  /* Answer Sheet */
+  ol {
+    text-align: left;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #800080;
+  }
+
+  li {
+    margin-bottom: 10px;
+  }
+
+  /* Restart Button */
+  #restartBtn {
+    background: #ff69b4;
+    box-shadow: 0 5px 0 deeppink;
+  }
+
+  /* Mobile Adjustments */
+  @media (max-width: 480px) {
+    h2 {
+      font-size: 16px;
+    }
+    button {
+      font-size: 12px;
+      padding: 10px;
+      width: 95%;
+    }
+    .quiz-container {
+      padding: 20px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h2>💖 Bestie Quiz 💖</h2>
+  <p id="question"></p>
+  <div id="options"></div>
+  <div class="result" id="result"></div>
+  <button id="restartBtn" style="display:none;" onclick="restartQuiz()">Play Again 🔁</button>
+</div>
+
+<script>
+const questions = [
+  { q: "Where did we first meet?", options: ["Uni Residence", "At the Mall ", "Fego's Place"], answer: 0 },
+  { q: "Chisom's fave late night snack?", options: ["Pizza ", "Ice Cream ", "Noodles "], answer: 0 },
+  { q: "Who’s always late? ", options: ["Chisom", "Adun", "Both of us "], answer: 1 },
+  { q: "What's Chisom's favourite colour? ", options: ["Pink", "Black", "Silver"], answer: 1 },
+  { q: "What's chisom's love language? ", options: ["Quality Time", "Words of Affrirmation", "Acts of Service"], answer: 0 },
+  { q: "When did we meet? ", options: ["December 2022", "November 2022", "January 2023"], answer: 0 },
+  { q: "Where is Chisom from? ", options: ["Nigeria", "Barbados", "France"], answer: 1 },
+  { q: "What song does Chisom consider \"our anthem\"? ", options: ["Over Dem by Davido", "Yebo by TxC", "Tonight by R2Bees"], answer: 2 },
+  { q: "What's Chisom's favourite thing about you? ", options: ["Your honesty", "Your face", "EVERYTHING"], answer: 2 },
+  { q: "What's the No.1 thing chisom wants to do together?", options: ["Live together", "Travel the world", "Start a business"], answer: 1 },
+  { q: "What day did we get our tattoos together? ", options: ["13th January 2023", "10th January 2023", "15th January 2023"], answer: 0 },
+  { q: "What's my favourite nickname for you? ", options: ["AD MONEYYY", "ADUNDUN", "Midget"], answer: 0 },
+  { q: "Who's chisom's future husband? ", options: ["Damson Idris", "London", "Morris Chestnut"], answer: 1 },
+  { q: "What's my first name? ", options: ["Pinky", "Maxine", "Chisom"], answer: 1 },
+  { q: "Who is your bestest friend in the WHOLE world?? ", options: ["Pinky Maxine Chisom Acholonu"], answer: 0 },
+];
+
+let current = 0;
+let score = 0;
+let userAnswers=[];
+
+function loadQuestion() {
+  if (current < questions.length) {
+    document.getElementById("question").innerText = questions[current].q;
+    let optionsHTML = "";
+    questions[current].options.forEach((opt, i) => {
+      optionsHTML += `<button onclick="checkAnswer(${i})">${opt}</button>`;
+    });
+    document.getElementById("options").innerHTML = optionsHTML;
+    document.getElementById("result").innerText = "";
+  } else {
+    document.getElementById("question").innerText = "Quiz Finished! 🎉";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("result").innerText = `You got ${score} / ${questions.length} right 💅✨`;
+
+    // Answer sheet
+    let answerSheet = "<h3>📜 Answer Sheet:</h3><ol>";
+    questions.forEach((q, idx) => {
+      let correct = q.options[q.answer];
+      let userPick = q.options[userAnswers[idx]];
+      let isCorrect = q.answer === userAnswers[idx];
+      answerSheet += `<li>
+        <b>${q.q}</b><br>
+        ✅ Correct: ${correct}<br>
+        📝 You chose: ${userPick || "No answer"} ${isCorrect ? "✔️" : "❌"}
+      </li><br>`;
+    });
+    answerSheet += "</ol>";
+    document.getElementById("options").innerHTML = answerSheet;
+    document.getElementById("restartBtn").style.display = "block";
+  }
+}
+
+function checkAnswer(i) {
+  userAnswers.push(i);
+  if (i === questions[current].answer) {
+    score++;
+    document.getElementById("result").innerText="YAY! Correct!";
+  } else {
+    document.getElementById("result").innerText=`Wrong! Correct answer: ${questions[current].options[questions[current].answer]}`;
+  }
+  current++;
+  setTimeout(loadQuestion,1000);
+}
+
+function restartQuiz() {
+  current = 0;
+  score = 0;
+  userAnswers=[];
+  document.getElementById("restartBtn").style.display = "none";
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
